@@ -54,7 +54,7 @@ button:active{transform:scale(.97)}
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import {getFirestore,doc,getDoc,setDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 /* >>> الصق هنا إعدادات مشروع Firebase الخاص بالولاء <<< */
-const CFG={apiKey:"PASTE_HERE",authDomain:"PASTE_HERE",projectId:"PASTE_HERE",appId:"PASTE_HERE"};
+const CFG={apiKey:"AIzaSyBTQSIqybgwXaG05jCSBS7v4Y22emPGQw8",authDomain:"tapandgoloyalty.firebaseapp.com",projectId:"tapandgoloyalty",appId:"1:998966190081:web:c971f756b2c60e604c2000"};
 const $=i=>document.getElementById(i);
 const slug=((location.pathname.match(/\/c\/([^/?#]+)/)||[])[1]||new URLSearchParams(location.search).get("s")||"").toLowerCase();
 const fatal=m=>{$("shop").textContent="Tap & Go";$("fatal").textContent=m};
