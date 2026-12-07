@@ -82,7 +82,7 @@ const norm=p=>{p=p.replace(/\D/g,"");if(p.startsWith("20")&&p.length===12)p="0"+
 const wa=p=>"https://wa.me/"+(p.startsWith("0")?"20"+p.slice(1):p);
 const say=(id,t,ok)=>{const e=$(id);e.textContent=t;e.className="msg "+(ok?"good":"bad")};
 const view=v=>["login","admin","shop"].forEach(x=>$(x).classList.toggle("hide",x!==v));
-const link=s=>location.origin+"/c/"+s;
+const link=s=>location.origin+location.pathname.replace(/[^/]*$/,"")+"?s="+s;
 document.querySelectorAll(".out").forEach(b=>b.onclick=()=>signOut(auth));
 
 onAuthStateChanged(auth,async u=>{
