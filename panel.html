@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة الولاء</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:#f1f5f9;font-family:'Cairo',Tahoma,Arial,sans-serif;background:radial-gradient(700px 400px at 90% 0%,rgba(109,94,252,.3),transparent 60%),#0a0f1f;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+.card{background:rgba(19,26,49,.88);border:1px solid #25304f;border-radius:20px;padding:18px;margin-top:14px}
+h1{margin:0;font-size:24px}h3{margin:0 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+label{display:block;font-weight:700;margin:10px 0 4px;font-size:14px}
+input{width:100%;font:inherit;color:#fff;background:#0a0f1f;border:2px solid #25304f;border-radius:12px;padding:10px 12px}
+input:focus{outline:0;border-color:#8b7dff}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(max-width:520px){.g{grid-template-columns:1fr}}
+button{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,#6d5efc,#22b8f0);cursor:pointer}
+button:active{transform:scale(.96)}button.s{background:#1c2547;color:#a5b4fc}button.r{background:#ef4444}button.ok{background:#10b981}
+.full{width:100%;margin-top:12px;font-size:17px}
+.msg{min-height:26px;margin-top:8px;font-weight:700}.good{color:#34d399}.bad{color:#f87171}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #25304f}
+.row .i{flex:1;min-width:150px}.row small{color:#94a3b8;display:block}
+.bar{height:8px;border-radius:8px;background:#1c2547;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6d5efc,#22d3ee);transition:width .4s}
+.hide{display:none}.lnk{direction:ltr;font-size:13px;color:#a5b4fc;word-break:break-all}
+</style>
+</head>
+<body><div class="wrap">
+
+<div id="login" class="card hide">
+  <h1>تسجيل الدخول</h1>
+  <label for="u">اليوزر نيم</label><input id="u" dir="ltr" autocapitalize="none" autocomplete="username">
+  <label for="pw">كلمة المرور</label><input id="pw" type="password" autocomplete="current-password">
+  <button class="full" id="in">دخول</button><div class="msg bad" id="lerr"></div>
+</div>
+
+<div id="admin" class="hide">
+  <div class="top"><h1>إدارة الولاء</h1><button class="s out">خروج</button></div>
+  <div class="card"><h3>إضافة محل جديد</h3>
+    <div class="g">
+      <div><label>اسم المحل</label><input id="an"></div>
+      <div><label>اسم الرابط (إنجليزي بدون مسافات)</label><input id="as" dir="ltr" placeholder="milo-cafe"></div>
+      <div><label>كلمة مرور المحل (6+)</label><input id="ap" dir="ltr"></div>
+      <div><label>عدد النقط للهدية</label><input id="at" type="number" value="10" min="1" max="50"></div>
+    </div>
+    <label>الهدية</label><input id="ar" placeholder="مشروب مجاني">
+    <button class="full" id="add">إنشاء المحل</button><div class="msg" id="amsg"></div>
+  </div>
+  <div class="card"><h3>المحلات</h3><div id="shops"></div></div>
+</div>
+
+<div id="shop" class="hide">
+  <div class="top"><h1 id="sname"></h1><button class="s out">خروج</button></div>
+  <div class="card"><h3>تسجيل نقطة</h3>
+    <div class="g"><div><label>رقم الزبون</label><input id="cp" inputmode="tel" dir="ltr" style="text-align:right"></div>
+    <div><label>الاسم (لو زبون جديد)</label><input id="cn"></div></div>
+    <button class="full" id="pt">+1 نقطة</button><div class="msg" id="pmsg"></div>
+  </div>
+  <div class="card"><h3>إعدادات الولاء</h3>
+    <div class="g"><div><label>اسم المحل</label><input id="sn"></div>
+    <div><label>عدد النقط للهدية</label><input id="st" type="number" min="1" max="50"></div></div>
+    <label>الهدية</label><input id="sr"><button class="full s" id="sv">حفظ</button><div class="msg" id="smsg"></div>
+    <div class="lnk" id="slink"></div>
+  </div>
+  <div class="card"><h3>الزباين <span id="cc" style="color:#94a3b8;font-weight:400"></span></h3>
+    <input id="q" placeholder="🔍 بحث بالاسم أو الرقم"><div id="list"></div></div>
+</div>
+</div>
+
+<script type="module">
+import {initializeApp,deleteApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,collection,query,where} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+/* >>> الصق هنا إعدادات مشروع Firebase الخاص بالولاء (نفس اللي في index.html) <<< */
+const CFG={apiKey:"PASTE_HERE",authDomain:"PASTE_HERE",projectId:"PASTE_HERE",appId:"PASTE_HERE"};
+const ADMIN_EMAIL="esmailshazly.55@gmail.com", DOMAIN="@loyalty.app";
+const $=i=>document.getElementById(i);
+const app=initializeApp(CFG),auth=getAuth(app),db=getFirestore(app);
+let shop=null,slug="",customers=[];
+const norm=p=>{p=p.replace(/\D/g,"");if(p.startsWith("20")&&p.length===12)p="0"+p.slice(2);return p};
+const wa=p=>"https://wa.me/"+(p.startsWith("0")?"20"+p.slice(1):p);
+const say=(id,t,ok)=>{const e=$(id);e.textContent=t;e.className="msg "+(ok?"good":"bad")};
+const view=v=>["login","admin","shop"].forEach(x=>$(x).classList.toggle("hide",x!==v));
+const link=s=>location.origin+"/c/"+s;
+document.querySelectorAll(".out").forEach(b=>b.onclick=()=>signOut(auth));
+
+onAuthStateChanged(auth,async u=>{
+  if(!u)return view("login");
+  if((u.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase()){view("admin");return loadShops()}
+  try{
+    const s=await getDocs(query(collection(db,"shops"),where("ownerUid","==",u.uid)));
+    if(s.empty){alert("لا يوجد محل مرتبط بحسابك.");return signOut(auth)}
+    slug=s.docs[0].id;shop=s.docs[0].data();view("shop");initShop();
+  }catch(e){alert("تعذر التحميل: "+e.message);signOut(auth)}
+});
+$("in").onclick=async()=>{
+  let id=$("u").value.trim();if(!id.includes("@"))id=id.toLowerCase()+DOMAIN;
+  try{await signInWithEmailAndPassword(auth,id,$("pw").value)}catch(e){$("lerr").textContent="اليوزر أو كلمة المرور غير صحيحة"}
+};
+
+/* ---------- الإدارة ---------- */
+async function loadShops(){
+  const s=await getDocs(collection(db,"shops"));
+  $("shops").innerHTML=s.docs.map(d=>{const x=d.data();return `<div class="row"><div class="i"><b>${esc(x.name)}</b><small>${x.target} نقط ← ${esc(x.reward)} | يوزر: ${esc(d.id)}</small><div class="lnk">${link(d.id)}</div></div>
+  <button class="s" data-c="${d.id}">نسخ الرابط</button><button class="r" data-d="${d.id}">حذف</button></div>`}).join("")||"<small>لا توجد محلات بعد.</small>";
+  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(link(b.dataset.c));b.textContent="تم ✔"});
+  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{if(confirm("حذف المحل؟ (حسابه يتمسح من Firebase Console يدوياً)")){await deleteDoc(doc(db,"shops",b.dataset.d));loadShops()}});
+}
+$("add").onclick=async()=>{
+  const name=$("an").value.trim(),s=$("as").value.trim().toLowerCase(),pw=$("ap").value,t=parseInt($("at").value),rw=$("ar").value.trim();
+  if(!name||!rw)return say("amsg","اكتب اسم المحل والهدية.");
+  if(!/^[a-z0-9-]+$/.test(s))return say("amsg","اسم الرابط: حروف إنجليزي وأرقام وشرطة فقط.");
+  if(pw.length<6)return say("amsg","كلمة المرور 6 أحرف على الأقل.");
+  if(!(t>=1&&t<=50))return say("amsg","عدد النقط من 1 لـ 50.");
+  $("add").disabled=true;
+  const sapp=initializeApp(CFG,"sec"+Date.now());
+  try{
+    if((await getDoc(doc(db,"shops",s))).exists())return say("amsg","اسم الرابط ده مستخدم.");
+    const c=await createUserWithEmailAndPassword(getAuth(sapp),s+DOMAIN,pw);
+    await setDoc(doc(db,"shops",s),{name,target:t,reward:rw,ownerUid:c.user.uid,loginId:s,createdAt:new Date()});
+    say("amsg","تم ✔ الرابط: "+link(s),true);["an","as","ap","ar"].forEach(i=>$(i).value="");loadShops();
+  }catch(e){say("amsg",e.code==="auth/email-already-in-use"?"اليوزر ده له حساب بالفعل.":"خطأ: "+e.message)}
+  finally{await deleteApp(sapp);$("add").disabled=false}
+};
+
+/* ---------- المحل ---------- */
+async function initShop(){
+  $("sname").textContent=shop.name;$("sn").value=shop.name;$("st").value=shop.target;$("sr").value=shop.reward;$("slink").textContent="رابط الزباين: "+link(slug);
+  const s=await getDocs(collection(db,"shops",slug,"customers"));
+  customers=s.docs.map(d=>({id:d.id,...d.data()}));render();
+}
+$("sv").onclick=async()=>{
+  const t=parseInt($("st").value),name=$("sn").value.trim(),reward=$("sr").value.trim();
+  if(!name||!reward||!(t>=1&&t<=50))return say("smsg","راجع البيانات (النقط من 1 لـ 50).");
+  try{await updateDoc(doc(db,"shops",slug),{name,target:t,reward});shop={...shop,name,target:t,reward};$("sname").textContent=name;say("smsg","تم الحفظ ✔",true);render()}
+  catch(e){say("smsg","تعذر الحفظ: "+e.message)}
+};
+async function addPoint(phone,name){
+  const r=doc(db,"shops",slug,"customers",phone),s=await getDoc(r),now=new Date();
+  if(!s.exists()){
+    const c={name:name||"زبون",phone,points:1,redeemed:0,createdAt:now,lastVisit:now};
+    await setDoc(r,c);customers.push({id:phone,...c});return c;
+  }
+  const c=s.data();if(c.points>=shop.target)throw new Error("عند "+c.name+" هدية جاهزة. سلّمها الأول.");
+  await updateDoc(r,{points:c.points+1,lastVisit:now});
+  const l=customers.find(x=>x.id===phone);if(l){l.points=c.points+1;l.lastVisit=now}else customers.push({id:phone,...c,points:c.points+1});
+  return {...c,points:c.points+1};
+}
+$("pt").onclick=async()=>{
+  const phone=norm($("cp").value);if(phone.length<10)return say("pmsg","اكتب رقم صحيح.");
+  $("pt").disabled=true;
+  try{const c=await addPoint(phone,$("cn").value.trim());
+    say("pmsg","✔ "+c.name+": "+c.points+" / "+shop.target+(c.points>=shop.target?" 🎁 استحق الهدية!":""),true);$("cp").value="";$("cn").value="";render()}
+  catch(e){say("pmsg",e.message)}
+  $("pt").disabled=false;
+};
+function render(){
+  const q=$("q").value.trim().toLowerCase(),t=shop.target;
+  const l=customers.filter(c=>!q||c.name.toLowerCase().includes(q)||c.id.includes(q)).sort((a,b)=>b.points-a.points);
+  $("cc").textContent="("+customers.length+")";
+  $("list").innerHTML=l.map(c=>{const ok=c.points>=t;return `<div class="row"><div class="i"><b>${esc(c.name)}</b><small dir="ltr" style="text-align:right">${c.id}</small>
+  <div class="bar"><i style="width:${Math.min(100,c.points/t*100)}%"></i></div><small>${c.points} / ${t}${c.redeemed?" • استلم "+c.redeemed+" هدية":""}</small></div>
+  ${ok?`<button class="ok" data-g="${c.id}">🎁 تسليم الهدية</button>`:`<button data-p="${c.id}">+1</button>`}
+  <a href="${wa(c.id)}" target="_blank" rel="noopener"><button class="s">واتساب</button></a></div>`}).join("")||"<small>لا يوجد زباين.</small>";
+  document.querySelectorAll("[data-p]").forEach(b=>b.onclick=async()=>{try{await addPoint(b.dataset.p);render()}catch(e){alert(e.message)}});
+  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=async()=>{
+    const c=customers.find(x=>x.id===b.dataset.g);if(!confirm("تسليم: "+shop.reward+" لـ "+c.name+"؟"))return;
+    try{await updateDoc(doc(db,"shops",slug,"customers",c.id),{points:c.points-t,redeemed:(c.redeemed||0)+1});c.points-=t;c.redeemed=(c.redeemed||0)+1;render()}catch(e){alert(e.message)}
+  });
+}
+$("q").oninput=render;
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+</script></body></html>
