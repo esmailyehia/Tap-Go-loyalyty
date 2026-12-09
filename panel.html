@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>لوحة الولاء</title>
+<title>لوحة البطات</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -23,7 +24,18 @@ button:active{transform:scale(.96)}button.s{background:#1c2547;color:#a5b4fc}but
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #25304f}
 .row .i{flex:1;min-width:150px}.row small{color:#94a3b8;display:block}
 .bar{height:8px;border-radius:8px;background:#1c2547;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6d5efc,#22d3ee);transition:width .4s}
-.hide{display:none}.lnk{direction:ltr;font-size:13px;color:#a5b4fc;word-break:break-all}
+.hide{display:none}
+select{width:100%;font:inherit;color:#fff;background:#0a0f1f;border:2px solid #25304f;border-radius:12px;padding:10px 12px}
+input[type=color]{padding:2px;height:44px;cursor:pointer}input[type=file]{padding:8px;font-size:13px}
+.pv{position:relative;overflow:hidden;border-radius:16px;padding:18px;text-align:center;margin-top:12px;background:var(--bg,#0a0f1f);color:var(--tx,#fff)}
+.pv::before{content:"";position:absolute;inset:0;background-image:var(--pat,none);background-size:var(--ps,auto);opacity:var(--po,.12);pointer-events:none}
+.pv>*{position:relative}.pv img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#fff;border:3px solid var(--p)}
+.pv .ducks{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.duck{width:40px;height:40px}
+.duck{filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.duck .b{fill:var(--duck)}.duck .k{fill:#f97316}.duck .e{fill:#111}.duck .h{fill:#fff}.duck .w{fill:rgba(0,0,0,.05)}.duck .g{fill:rgba(255,255,255,.45)}.duck .m{fill:none;stroke:rgba(0,0,0,.4);stroke-width:1.2;stroke-linecap:round}
+.duck.off{filter:none;opacity:.3}
+.pv .pb{display:inline-block;margin-top:8px;padding:6px 18px;border-radius:10px;background:var(--p);color:var(--btn);font-weight:700}.lnk{direction:ltr;font-size:13px;color:#a5b4fc;word-break:break-all}
 </style>
 </head>
 <body><div class="wrap">
@@ -42,7 +54,7 @@ button:active{transform:scale(.96)}button.s{background:#1c2547;color:#a5b4fc}but
       <div><label>اسم المحل</label><input id="an"></div>
       <div><label>اسم الرابط (إنجليزي بدون مسافات)</label><input id="as" dir="ltr" placeholder="milo-cafe"></div>
       <div><label>كلمة مرور المحل (6+)</label><input id="ap" dir="ltr"></div>
-      <div><label>عدد النقط للهدية</label><input id="at" type="number" value="10" min="1" max="50"></div>
+      <div><label>عدد البطات للهدية</label><input id="at" type="number" value="10" min="1" max="50"></div>
     </div>
     <label>الهدية</label><input id="ar" placeholder="مشروب مجاني">
     <button class="full" id="add">إنشاء المحل</button><div class="msg" id="amsg"></div>
@@ -52,16 +64,29 @@ button:active{transform:scale(.96)}button.s{background:#1c2547;color:#a5b4fc}but
 
 <div id="shop" class="hide">
   <div class="top"><h1 id="sname"></h1><button class="s out">خروج</button></div>
-  <div class="card"><h3>تسجيل نقطة</h3>
+  <div class="card"><h3>تسجيل بطة 🦆</h3>
     <div class="g"><div><label>رقم الزبون</label><input id="cp" inputmode="tel" dir="ltr" style="text-align:right"></div>
     <div><label>الاسم (لو زبون جديد)</label><input id="cn"></div></div>
-    <button class="full" id="pt">+1 نقطة</button><div class="msg" id="pmsg"></div>
+    <button class="full" id="pt">+1 🦆 بطة</button><div class="msg" id="pmsg"></div>
   </div>
   <div class="card"><h3>إعدادات الولاء</h3>
     <div class="g"><div><label>اسم المحل</label><input id="sn"></div>
-    <div><label>عدد النقط للهدية</label><input id="st" type="number" min="1" max="50"></div></div>
+    <div><label>عدد البطات للهدية</label><input id="st" type="number" min="1" max="50"></div></div>
     <label>الهدية</label><input id="sr"><button class="full s" id="sv">حفظ</button><div class="msg" id="smsg"></div>
     <div class="lnk" id="slink"></div>
+  </div>
+  <div class="card"><h3>شكل صفحة الزبون 🎨</h3>
+    <div class="g"><div><label>لون البراند (الأزرار)</label><input id="bc" type="color"></div>
+    <div><label>لون الخلفية</label><input id="bb" type="color"></div>
+    <div><label>لون البطة</label><input id="bd" type="color"></div>
+    <div><label>اللوجو</label><input id="bl" type="file" accept="image/*"></div>
+    <div><label>الخط</label><select id="bf"><option>Cairo</option><option>Tajawal</option><option>Almarai</option><option>Changa</option><option>Lalezar</option><option>Reem Kufi</option><option>Amiri</option><option>El Messiri</option><option>Readex Pro</option><option>Baloo Bhaijaan 2</option><option value="custom">خط خاص (رفع ملف)</option></select></div>
+    <div id="bfw" class="hide"><label>ملف الخط (ttf/otf/woff2، حتى 300KB)</label><input id="bff" type="file" accept=".ttf,.otf,.woff,.woff2"></div>
+    <div><label>الباترن (الخلفية المزخرفة)</label><select id="bp"><option value="none">بدون</option><option value="dots">نقط</option><option value="stripes">خطوط مائلة</option><option value="grid">شبكة</option><option value="ducks">بطات 🦆</option><option value="custom">باترن البراند (رفع صورة)</option></select></div>
+    <div id="bpw" class="hide"><label>صورة الباترن (مفضّل هادئة ومتكررة)</label><input id="bpf" type="file" accept="image/*"></div></div>
+    <button class="s" id="blx" style="margin-top:8px">حذف اللوجو</button>
+    <div class="pv" id="pv"><img id="pvl" class="hide" alt=""><h3 id="pvn" style="margin:6px 0 0"></h3><div class="ducks" id="pvd"></div><div class="pb">زر</div></div>
+    <button class="full" id="bsv">حفظ الشكل</button><div class="msg" id="bmsg"></div>
   </div>
   <div class="card"><h3>الزباين <span id="cc" style="color:#94a3b8;font-weight:400"></span></h3>
     <input id="q" placeholder="🔍 بحث بالاسم أو الرقم"><div id="list"></div></div>
@@ -102,7 +127,7 @@ $("in").onclick=async()=>{
 /* ---------- الإدارة ---------- */
 async function loadShops(){
   const s=await getDocs(collection(db,"shops"));
-  $("shops").innerHTML=s.docs.map(d=>{const x=d.data();return `<div class="row"><div class="i"><b>${esc(x.name)}</b><small>${x.target} نقط ← ${esc(x.reward)} | يوزر: ${esc(d.id)}</small><div class="lnk">${link(d.id)}</div></div>
+  $("shops").innerHTML=s.docs.map(d=>{const x=d.data();return `<div class="row"><div class="i"><b>${esc(x.name)}</b><small>${x.target} بطات ← ${esc(x.reward)} | يوزر: ${esc(d.id)}</small><div class="lnk">${link(d.id)}</div></div>
   <button class="s" data-c="${d.id}">نسخ الرابط</button><button class="r" data-d="${d.id}">حذف</button></div>`}).join("")||"<small>لا توجد محلات بعد.</small>";
   document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(link(b.dataset.c));b.textContent="تم ✔"});
   document.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{if(confirm("حذف المحل؟ (حسابه يتمسح من Firebase Console يدوياً)")){await deleteDoc(doc(db,"shops",b.dataset.d));loadShops()}});
@@ -112,7 +137,7 @@ $("add").onclick=async()=>{
   if(!name||!rw)return say("amsg","اكتب اسم المحل والهدية.");
   if(!/^[a-z0-9-]+$/.test(s))return say("amsg","اسم الرابط: حروف إنجليزي وأرقام وشرطة فقط.");
   if(pw.length<6)return say("amsg","كلمة المرور 6 أحرف على الأقل.");
-  if(!(t>=1&&t<=50))return say("amsg","عدد النقط من 1 لـ 50.");
+  if(!(t>=1&&t<=50))return say("amsg","عدد البطات من 1 لـ 50.");
   $("add").disabled=true;
   const sapp=initializeApp(CFG,"sec"+Date.now());
   try{
@@ -128,11 +153,11 @@ $("add").onclick=async()=>{
 async function initShop(){
   $("sname").textContent=shop.name;$("sn").value=shop.name;$("st").value=shop.target;$("sr").value=shop.reward;$("slink").textContent="رابط الزباين: "+link(slug);
   const s=await getDocs(collection(db,"shops",slug,"customers"));
-  customers=s.docs.map(d=>({id:d.id,...d.data()}));render();
+  customers=s.docs.map(d=>({id:d.id,...d.data()}));render();loadBrand();
 }
 $("sv").onclick=async()=>{
   const t=parseInt($("st").value),name=$("sn").value.trim(),reward=$("sr").value.trim();
-  if(!name||!reward||!(t>=1&&t<=50))return say("smsg","راجع البيانات (النقط من 1 لـ 50).");
+  if(!name||!reward||!(t>=1&&t<=50))return say("smsg","راجع البيانات (البطات من 1 لـ 50).");
   try{await updateDoc(doc(db,"shops",slug),{name,target:t,reward});shop={...shop,name,target:t,reward};$("sname").textContent=name;say("smsg","تم الحفظ ✔",true);render()}
   catch(e){say("smsg","تعذر الحفظ: "+e.message)}
 };
@@ -170,5 +195,58 @@ function render(){
   });
 }
 $("q").oninput=render;
+/* ---------- شكل صفحة الزبون ---------- */
+const DUCK=on=>`<svg class="duck ${on?"on":"off"}" viewBox="0 0 64 64"><g class="bd"><ellipse class="b" cx="34" cy="45" rx="24" ry="14"/><path class="b" d="M54 40Q62 34 59 21Q57 31 47 33Z"/><circle class="b" cx="24" cy="22" r="13"/></g><path class="w" d="M30 43Q40 35 52 41Q46 53 30 47Z"/><path class="k" d="M12 19Q3 19 3 25Q3 29 12 28Q15 24 12 19Z"/><path class="m" d="M5 25.5Q8.5 27 12.5 25.5"/><circle class="e" cx="21.5" cy="19" r="2.6"/><circle class="h" cx="20.6" cy="18.1" r=".9"/><ellipse class="g" cx="29" cy="14" rx="5" ry="2.4" transform="rotate(-22 29 14)"/></svg>`;
+const lum=h=>{h=h.replace("#","");const c=[0,2,4].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+function theme(root,s){
+  const bg=s.bg||"#0a0f1f",p=s.color||"#6d5efc",dark=lum(bg)<.5,tx=dark?"#f8fafc":"#111827",st=root.style;
+  st.setProperty("--bg",bg);st.setProperty("--p",p);st.setProperty("--duck",s.duck||"#ffd23f");st.setProperty("--tx",tx);
+  st.setProperty("--mut",dark?"#94a3b8":"#64748b");st.setProperty("--btn",lum(p)<.45?"#fff":"#111");
+  const svg=x=>`url("data:image/svg+xml,${encodeURIComponent(x)}")`;let pat="none",ps="auto",po=.12;
+  if(s.pattern==="dots"){pat=svg(`<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><circle cx='11' cy='11' r='2' fill='${tx}'/></svg>`)}
+  else if(s.pattern==="stripes"){pat=`repeating-linear-gradient(45deg,${tx} 0 1px,transparent 1px 14px)`}
+  else if(s.pattern==="grid"){pat=`linear-gradient(${tx} 1px,transparent 1px),linear-gradient(90deg,${tx} 1px,transparent 1px)`;ps="28px 28px"}
+  else if(s.pattern==="ducks"){pat=svg(`<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><g transform='translate(18 18) scale(.9)' fill='#ffd23f'><ellipse cx='34' cy='45' rx='24' ry='14'/><path d='M54 40Q62 34 59 21Q57 31 47 33Z'/><circle cx='24' cy='22' r='13'/><path fill='#f97316' d='M12 19Q3 19 3 25Q3 29 12 28Q15 24 12 19Z'/><circle cx='21.5' cy='19' r='2.6' fill='#111'/></g></svg>`);po=.22}
+  else if(s.pattern==="custom"&&s.patternData){pat=`url("${s.patternData}")`;ps="140px";po=.25}
+  st.setProperty("--pat",pat);st.setProperty("--ps",ps);st.setProperty("--po",po);
+  let ff="Cairo";
+  if(s.font==="custom"&&s.fontData){const f=new FontFace("ShopFont",`url(${s.fontData})`);f.load().then(x=>document.fonts.add(x)).catch(()=>{});ff="ShopFont"}
+  else if(s.font&&s.font!=="Cairo"){ff=s.font;const id="gf"+ff.replace(/\W/g,"");if(!document.getElementById(id)){const l=document.createElement("link");l.id=id;l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+ff.replace(/ /g,"+")+":wght@400;700;800&display=swap";document.head.appendChild(l)}}
+  st.fontFamily=`'${ff}',Cairo,Tahoma,sans-serif`;
+}
+let br={};
+function loadBrand(){
+  br={logo:shop.logo||"",font:shop.font||"Cairo",fontData:shop.fontData||"",pattern:shop.pattern||"none",patternData:shop.patternData||"",color:shop.color||"#6d5efc",bg:shop.bg||"#0a0f1f",duck:shop.duck||"#ffd23f"};
+  $("bc").value=br.color;$("bb").value=br.bg;$("bd").value=br.duck;$("bf").value=br.font;$("bp").value=br.pattern;preview();
+}
+function preview(){
+  $("bfw").classList.toggle("hide",br.font!=="custom");$("bpw").classList.toggle("hide",br.pattern!=="custom");
+  theme($("pv"),br);$("pvn").textContent=$("sn").value||shop.name;
+  $("pvl").src=br.logo;$("pvl").classList.toggle("hide",!br.logo);
+  $("pvd").innerHTML=[1,1,1,0,0].map(DUCK).join("");
+}
+const readFile=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});
+async function shrink(file,max){
+  const url=await readFile(file),img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});
+  for(let m=max;m>=60;m=Math.round(m*.7)){
+    const k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);const d=c.toDataURL("image/webp",.85);if(d.length<150000)return d;
+  }
+  throw new Error("الصورة كبيرة جداً");
+}
+[["bc","color"],["bb","bg"],["bd","duck"]].forEach(([i,k])=>$(i).oninput=()=>{br[k]=$(i).value;preview()});
+$("bf").onchange=()=>{br.font=$("bf").value;preview()};
+$("bp").onchange=()=>{br.pattern=$("bp").value;preview()};
+$("sn").addEventListener("input",preview);
+$("bl").onchange=async e=>{if(!e.target.files[0])return;try{br.logo=await shrink(e.target.files[0],256);preview()}catch(x){say("bmsg",x.message)}};
+$("blx").onclick=()=>{br.logo="";$("bl").value="";preview()};
+$("bpf").onchange=async e=>{if(!e.target.files[0])return;try{br.patternData=await shrink(e.target.files[0],256);br.pattern="custom";$("bp").value="custom";preview()}catch(x){say("bmsg",x.message)}};
+$("bff").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>300*1024){e.target.value="";return say("bmsg","ملف الخط أكبر من 300KB.")}br.fontData=await readFile(f);br.font="custom";preview()};
+$("bsv").onclick=async()=>{
+  if(br.font==="custom"&&!br.fontData)return say("bmsg","ارفع ملف الخط أو اختار خط من القايمة.");
+  if(br.pattern==="custom"&&!br.patternData)return say("bmsg","ارفع صورة الباترن أو اختار باترن تاني.");
+  if(JSON.stringify(br).length>850000)return say("bmsg","الحجم الكلي كبير. صغّر الخط أو الصور.");
+  try{await updateDoc(doc(db,"shops",slug),br);shop={...shop,...br};say("bmsg","تم حفظ الشكل ✔",true)}catch(e){say("bmsg","تعذر الحفظ: "+e.message)}
+};
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
 </script></body></html>
