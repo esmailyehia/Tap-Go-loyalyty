@@ -3,49 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>كارت الولاء</title>
+<title>كارت البطات</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#0a0f1f;--p:#6d5efc;--duck:#ffd23f;--tx:#f8fafc;--mut:#94a3b8;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.14);--btn:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;color:#f1f5f9;font-family:'Cairo',Tahoma,Arial,sans-serif;background:radial-gradient(700px 400px at 90% 0%,rgba(109,94,252,.35),transparent 60%),radial-gradient(600px 400px at 0% 90%,rgba(34,211,238,.18),transparent 60%),#0a0f1f;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-.wrap{max-width:460px;margin:0 auto;padding:28px 18px}
-.card{background:rgba(19,26,49,.85);border:1px solid #25304f;border-radius:24px;padding:22px;margin-top:16px;animation:up .5s}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font-family:'Cairo',Tahoma,Arial,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body::before{content:"";position:fixed;inset:0;background-image:var(--pat,none);background-size:var(--ps,auto);opacity:var(--po,.12);pointer-events:none}
+.wrap{position:relative;max-width:460px;margin:0 auto;padding:28px 18px}
+.head{text-align:center}.head img{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#fff;border:3px solid var(--p);margin-bottom:8px;animation:up .6s}
+h1{margin:0;font-size:28px}.sub{text-align:center;color:var(--mut);margin:4px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;margin-top:16px;backdrop-filter:blur(6px);animation:up .5s}
 @keyframes up{from{opacity:0;transform:translateY(20px)}}
-h1{margin:0;font-size:28px;text-align:center}.sub{text-align:center;color:#94a3b8;margin:4px 0 0}
 label{display:block;font-weight:700;margin:12px 0 4px}
-input{width:100%;font:inherit;color:#fff;background:#0a0f1f;border:2px solid #25304f;border-radius:14px;padding:12px 14px}
-input:focus{outline:0;border-color:#8b7dff}
-button{width:100%;margin-top:16px;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:17px;color:#fff;background:linear-gradient(135deg,#6d5efc,#22b8f0);cursor:pointer}
-button:active{transform:scale(.97)}
-.link{background:none;color:#94a3b8;font-size:14px;margin-top:8px;font-weight:400}
-.big{font-size:46px;font-weight:800;text-align:center;color:#a5b4fc;margin:6px 0}
-.dots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
-.d{width:38px;height:38px;border-radius:50%;border:2px dashed #3b4668;display:grid;place-items:center;font-size:18px;transition:.4s}
-.d.on{border:2px solid #8b7dff;background:linear-gradient(135deg,#6d5efc,#22b8f0);animation:pop .5s backwards}
-@keyframes pop{from{transform:scale(0)}}
-.reward{text-align:center;background:#1c2547;border-radius:14px;padding:12px;margin-top:6px}
-.ready{background:linear-gradient(135deg,#10b981,#22d3ee);color:#04221a;font-weight:800;font-size:19px;animation:pulse 1.6s infinite}
+input{width:100%;font:inherit;color:inherit;background:transparent;border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+input:focus{outline:0;border-color:var(--p)}
+button{width:100%;margin-top:16px;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:17px;color:var(--btn);background:var(--p);cursor:pointer}
+button:active{transform:scale(.97)}.link{background:none;color:var(--mut);font-size:14px;margin-top:8px;font-weight:400}
+.big{font-size:44px;font-weight:800;text-align:center;color:var(--p);margin:4px 0}
+.ducks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+.duck{width:52px;height:52px;overflow:visible}
+.duck{filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.duck .b{fill:var(--duck)}.duck .k{fill:#f97316}.duck .e{fill:#111}.duck .h{fill:#fff}.duck .w{fill:rgba(0,0,0,.05)}.duck .g{fill:rgba(255,255,255,.45)}.duck .m{fill:none;stroke:rgba(0,0,0,.4);stroke-width:1.2;stroke-linecap:round}
+.duck.off{filter:none;opacity:.3}
+.duck.on{animation:pop .55s backwards}.duck.on:hover{animation:wig .5s}
+@keyframes pop{from{transform:scale(0) rotate(-30deg)}60%{transform:scale(1.25)}}
+@keyframes wig{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.reward{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:6px}
+.ready{background:linear-gradient(135deg,#10b981,#22d3ee);color:#04221a;font-weight:800;font-size:19px;border:0;animation:pulse 1.6s infinite}
 @keyframes pulse{50%{transform:scale(1.03)}}
-.err{color:#f87171;text-align:center;font-weight:700;min-height:24px}
-.hide{display:none}
+.err{color:#f87171;text-align:center;font-weight:700;min-height:24px}.hide{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body><div class="wrap">
-<h1 id="shop">...</h1><p class="sub" id="sub"></p>
+<div class="head"><img id="logo" class="hide" alt=""><h1 id="shop">...</h1><p class="sub">كارت البطات 🦆</p></div>
 <div class="card hide" id="reg">
-  <b>سجّل بياناتك عشان تبدأ تجمع نقط 🎁</b>
+  <b>سجّل بياناتك وابدأ لمّ البطات 🦆🎁</b>
   <label for="n">الاسم</label><input id="n" autocomplete="name">
   <label for="p">رقم الموبايل</label><input id="p" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right">
-  <div class="err" id="e"></div>
-  <button id="go">ابدأ</button>
+  <div class="err" id="e"></div><button id="go">ابدأ</button>
 </div>
 <div class="card hide" id="me">
-  <div style="text-align:center;color:#94a3b8">أهلاً <b id="nm" style="color:#fff"></b></div>
-  <div class="big" id="cnt"></div>
-  <div class="dots" id="dots"></div>
-  <div class="reward" id="rw"></div>
-  <p class="sub" id="red"></p>
+  <div style="text-align:center;color:var(--mut)">أهلاً <b id="nm" style="color:var(--tx)"></b></div>
+  <div class="big" id="cnt"></div><div class="ducks" id="ducks"></div>
+  <div class="reward" id="rw"></div><p class="sub" id="red"></p>
   <button class="link" id="chg">تغيير الرقم</button>
 </div>
 <p class="err" id="fatal"></p>
@@ -53,47 +55,59 @@ button:active{transform:scale(.97)}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import {getFirestore,doc,getDoc,setDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-/* >>> الصق هنا إعدادات مشروع Firebase الخاص بالولاء <<< */
 const CFG={apiKey:"AIzaSyBTQSIqybgwXaG05jCSBS7v4Y22emPGQw8",authDomain:"tapandgoloyalty.firebaseapp.com",projectId:"tapandgoloyalty",appId:"1:998966190081:web:c971f756b2c60e604c2000"};
 const $=i=>document.getElementById(i);
 const slug=((location.pathname.match(/\/c\/([^/?#]+)/)||[])[1]||new URLSearchParams(location.search).get("s")||"").toLowerCase();
 const fatal=m=>{$("shop").textContent="Tap & Go";$("fatal").textContent=m};
 const norm=p=>{p=p.replace(/\D/g,"");if(p.startsWith("20")&&p.length===12)p="0"+p.slice(2);return p};
-if(CFG.apiKey.startsWith("PASTE"))fatal("لازم تحط إعدادات Firebase في الملف.");
-else if(!slug)fatal("افتح رابط محلك الخاص بكارت الولاء.");
-else run();
+const DUCK=on=>`<svg class="duck ${on?"on":"off"}" viewBox="0 0 64 64"><g class="bd"><ellipse class="b" cx="34" cy="45" rx="24" ry="14"/><path class="b" d="M54 40Q62 34 59 21Q57 31 47 33Z"/><circle class="b" cx="24" cy="22" r="13"/></g><path class="w" d="M30 43Q40 35 52 41Q46 53 30 47Z"/><path class="k" d="M12 19Q3 19 3 25Q3 29 12 28Q15 24 12 19Z"/><path class="m" d="M5 25.5Q8.5 27 12.5 25.5"/><circle class="e" cx="21.5" cy="19" r="2.6"/><circle class="h" cx="20.6" cy="18.1" r=".9"/><ellipse class="g" cx="29" cy="14" rx="5" ry="2.4" transform="rotate(-22 29 14)"/></svg>`;
+const lum=h=>{h=h.replace("#","");const c=[0,2,4].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+function theme(root,s){
+  const bg=s.bg||"#0a0f1f",p=s.color||"#6d5efc",dark=lum(bg)<.5,tx=dark?"#f8fafc":"#111827",st=root.style;
+  st.setProperty("--bg",bg);st.setProperty("--p",p);st.setProperty("--duck",s.duck||"#ffd23f");st.setProperty("--tx",tx);
+  st.setProperty("--mut",dark?"#94a3b8":"#64748b");st.setProperty("--card",dark?"rgba(255,255,255,.08)":"rgba(255,255,255,.7)");
+  st.setProperty("--line",dark?"rgba(255,255,255,.16)":"rgba(0,0,0,.12)");st.setProperty("--btn",lum(p)<.45?"#fff":"#111");
+  const svg=x=>`url("data:image/svg+xml,${encodeURIComponent(x)}")`;let pat="none",ps="auto",po=.12;
+  if(s.pattern==="dots"){pat=svg(`<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><circle cx='11' cy='11' r='2' fill='${tx}'/></svg>`)}
+  else if(s.pattern==="stripes"){pat=`repeating-linear-gradient(45deg,${tx} 0 1px,transparent 1px 14px)`}
+  else if(s.pattern==="grid"){pat=`linear-gradient(${tx} 1px,transparent 1px),linear-gradient(90deg,${tx} 1px,transparent 1px)`;ps="28px 28px"}
+  else if(s.pattern==="ducks"){pat=svg(`<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><g transform='translate(18 18) scale(.9)' fill='#ffd23f'><ellipse cx='34' cy='45' rx='24' ry='14'/><path d='M54 40Q62 34 59 21Q57 31 47 33Z'/><circle cx='24' cy='22' r='13'/><path fill='#f97316' d='M12 19Q3 19 3 25Q3 29 12 28Q15 24 12 19Z'/><circle cx='21.5' cy='19' r='2.6' fill='#111'/></g></svg>`);po=.22}
+  else if(s.pattern==="custom"&&s.patternData){pat=`url("${s.patternData}")`;ps="140px";po=.25}
+  st.setProperty("--pat",pat);st.setProperty("--ps",ps);st.setProperty("--po",po);
+  let ff="Cairo";
+  if(s.font==="custom"&&s.fontData){const f=new FontFace("ShopFont",`url(${s.fontData})`);f.load().then(x=>document.fonts.add(x)).catch(()=>{});ff="ShopFont"}
+  else if(s.font&&s.font!=="Cairo"){ff=s.font;const id="gf"+ff.replace(/\W/g,"");if(!document.getElementById(id)){const l=document.createElement("link");l.id=id;l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+ff.replace(/ /g,"+")+":wght@400;700;800&display=swap";document.head.appendChild(l)}}
+  st.fontFamily=`'${ff}',Cairo,Tahoma,sans-serif`;
+}
+if(!slug)fatal("افتح رابط محلك الخاص بكارت البطات.");else run();
 async function run(){
-  const db=getFirestore(initializeApp(CFG));
-  let shop,unsub,key="lp_"+slug;
+  const db=getFirestore(initializeApp(CFG));let shop,unsub,key="lp_"+slug;
   try{const s=await getDoc(doc(db,"shops",slug));if(!s.exists())return fatal("المحل ده غير موجود.");shop=s.data()}catch(e){return fatal("تعذر التحميل.")}
-  document.title=shop.name+" – كارت الولاء";$("shop").textContent=shop.name;$("sub").textContent="كارت الولاء";
+  theme(document.body,shop);document.title=shop.name+" – كارت البطات";$("shop").textContent=shop.name;
+  if(shop.logo){$("logo").src=shop.logo;$("logo").classList.remove("hide")}
   const show=phone=>{
     localStorage.setItem(key,phone);$("reg").classList.add("hide");$("me").classList.remove("hide");
     unsub&&unsub();let first=true,last=0;
     unsub=onSnapshot(doc(db,"shops",slug,"customers",phone),s=>{
       if(!s.exists())return;const c=s.data(),t=shop.target,pts=c.points;
-      $("nm").textContent=c.name;$("cnt").textContent=Math.min(pts,t)+" / "+t;
-      $("dots").innerHTML=Array.from({length:t},(_,i)=>`<div class="d ${i<pts?"on":""}">${i<pts?"★":""}</div>`).join("");
+      $("nm").textContent=c.name;$("cnt").textContent=Math.min(pts,t)+" / "+t+" 🦆";
+      $("ducks").innerHTML=Array.from({length:t},(_,i)=>DUCK(i<pts)).join("");
       const ok=pts>=t;$("rw").className="reward"+(ok?" ready":"");
-      $("rw").textContent=ok?"🎁 هديتك جاهزة! اعرض الشاشة للكاشير: "+shop.reward:"الهدية بعد "+t+" مرات: "+shop.reward+" (باقي "+(t-pts)+")";
+      $("rw").textContent=ok?"🎁 هديتك جاهزة! اعرض الشاشة للكاشير: "+shop.reward:"الهدية بعد "+t+" بطات: "+shop.reward+" (باقي "+(t-pts)+")";
       $("red").textContent=c.redeemed?"استلمت "+c.redeemed+" هدية قبل كده 🎉":"";
       if(!first&&pts>last&&navigator.vibrate)try{navigator.vibrate(60)}catch(e){}
       first=false;last=pts});
   };
   $("go").onclick=async()=>{
     const name=$("n").value.trim(),phone=norm($("p").value);$("e").textContent="";
-    if(!name)return $("e").textContent="اكتب اسمك.";
-    if(phone.length<10)return $("e").textContent="اكتب رقم موبايل صحيح.";
+    if(!name)return $("e").textContent="اكتب اسمك.";if(phone.length<10)return $("e").textContent="اكتب رقم موبايل صحيح.";
     $("go").disabled=true;
-    try{
-      const r=doc(db,"shops",slug,"customers",phone),ex=await getDoc(r);
-      if(!ex.exists())await setDoc(r,{name,phone,points:0,redeemed:0,createdAt:new Date(),lastVisit:null});
-      show(phone);
-    }catch(e){$("e").textContent="حصلت مشكلة، جرّب تاني."}
+    try{const r=doc(db,"shops",slug,"customers",phone),ex=await getDoc(r);
+      if(!ex.exists())await setDoc(r,{name,phone,points:0,redeemed:0,createdAt:new Date(),lastVisit:null});show(phone)}
+    catch(e){$("e").textContent="حصلت مشكلة، جرّب تاني."}
     $("go").disabled=false;
   };
   $("chg").onclick=()=>{unsub&&unsub();localStorage.removeItem(key);$("me").classList.add("hide");$("reg").classList.remove("hide")};
-  const saved=localStorage.getItem(key);
-  if(saved)show(saved);else $("reg").classList.remove("hide");
+  const saved=localStorage.getItem(key);if(saved)show(saved);else $("reg").classList.remove("hide");
 }
 </script></body></html>
