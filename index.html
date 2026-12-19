@@ -3,52 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>كارت البطات</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#4E2A1C">
+<title>Véranda – كارت الولاء</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0f1f;--p:#6d5efc;--duck:#ffd23f;--tx:#f8fafc;--mut:#94a3b8;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.14);--btn:#fff}
+:root{--brown:#4E2A1C;--cream:#F0DFC4;--gold:#FAD573;--caramel:#936336;--card:rgba(60,31,20,.82);--line:rgba(240,223,196,.2)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;background:var(--bg);background-image:var(--bgi,none);background-size:cover;background-position:center;color:var(--tx);font-family:'Cairo',Tahoma,Arial,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-body::before{content:"";position:fixed;inset:0;background-image:var(--pat,none);background-size:var(--ps,auto);opacity:var(--po,.12);pointer-events:none}
-.wrap{position:relative;max-width:460px;margin:0 auto;padding:28px 18px}
-.head{text-align:center}.head img{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#fff;border:3px solid var(--p);margin-bottom:8px;animation:up .6s}
-h1{margin:0;font-size:28px}.sub{text-align:center;color:var(--mut);margin:4px 0 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;margin-top:16px;backdrop-filter:blur(6px);animation:up .5s}
-@keyframes up{from{opacity:0;transform:translateY(20px)}}
-label{display:block;font-weight:700;margin:12px 0 4px}
-input{width:100%;font:inherit;color:inherit;background:transparent;border:2px solid var(--line);border-radius:14px;padding:12px 14px}
-input:focus{outline:0;border-color:var(--p)}
-button{width:100%;margin-top:16px;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:17px;color:var(--btn);background:var(--p);cursor:pointer}
-button:active{transform:scale(.97)}.link{background:none;color:var(--mut);font-size:14px;margin-top:8px;font-weight:400}
-.big{font-size:44px;font-weight:800;text-align:center;color:var(--p);margin:4px 0}
-.ducks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
-.duck{width:52px;height:52px;overflow:visible}
-.duck{filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
-.duck .b{fill:var(--duck)}.duck .k{fill:#f97316}.duck .e{fill:#111}.duck .h{fill:#fff}.duck .w{fill:rgba(0,0,0,.05)}.duck .g{fill:rgba(255,255,255,.45)}.duck .m{fill:none;stroke:rgba(0,0,0,.4);stroke-width:1.2;stroke-linecap:round}
-.duck.off{filter:none;opacity:.3}
-.duck.on{animation:pop .55s backwards}.duck.on:hover{animation:wig .5s}
-@keyframes pop{from{transform:scale(0) rotate(-30deg)}60%{transform:scale(1.25)}}
-@keyframes wig{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
-.reward{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:6px}
-.ready{background:linear-gradient(135deg,#10b981,#22d3ee);color:#04221a;font-weight:800;font-size:19px;border:0;animation:pulse 1.6s infinite}
-@keyframes pulse{50%{transform:scale(1.03)}}
-.err{color:#f87171;text-align:center;font-weight:700;min-height:24px}.hide{display:none}
+body{margin:0;min-height:100vh;background:var(--brown);color:var(--cream);font-family:'Cairo',Tahoma,Arial,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--brown) url(assets/pattern-p.svg) center/cover no-repeat}
+@media (min-aspect-ratio:1/1){body::before{background-image:url(assets/pattern-l.svg)}}
+.wrap{max-width:460px;margin:0 auto;padding:26px 18px 50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;margin-top:16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:up .55s both}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+h2,h3{font-family:'Reem Kufi','Cairo',sans-serif;margin:0 0 6px}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:14px}
+input{width:100%;font:inherit;color:var(--cream);background:rgba(0,0,0,.18);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+input:focus{outline:0;border-color:var(--gold)}
+input::placeholder{color:rgba(240,223,196,.45)}
+button{border:0;border-radius:14px;padding:13px 18px;font:inherit;font-weight:800;font-size:16px;color:var(--brown);background:var(--cream);cursor:pointer;transition:transform .15s,background .2s}
+button:hover{background:#fff3da}button:active{transform:scale(.96)}
+button.full{width:100%;margin-top:16px;font-size:18px}
+button.ghost{background:rgba(240,223,196,.12);color:var(--cream)}button.gold{background:var(--gold)}
+.err{color:#ffb4a2;font-weight:700;text-align:center;min-height:24px;margin-top:8px}.hide{display:none}
+.muted{color:rgba(240,223,196,.7)}
+.cup{width:56px;height:56px;color:var(--cream);transition:color .4s,opacity .4s,filter .4s}
+.cup.off{opacity:.18;filter:none}.cup.on{filter:drop-shadow(0 0 6px rgba(250,213,115,.45));animation:pop .6s backwards}
+@keyframes pop{from{transform:scale(0) rotate(-20deg)}60%{transform:scale(1.2)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.head{text-align:center;padding-top:8px}.head .logo{width:190px;color:var(--cream);animation:up .7s both}
+.big{font-family:'Reem Kufi',sans-serif;font-size:46px;text-align:center;color:var(--gold);margin:2px 0}
+.cups{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;margin:10px 0}
+.reward{text-align:center;border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:8px;background:rgba(0,0,0,.15)}
+.ready{background:var(--gold);color:var(--brown);font-weight:800;font-size:19px;border:0;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.03)}}
 </style>
 </head>
-<body><div class="wrap">
-<div class="head"><img id="logo" class="hide" alt=""><h1 id="shop">...</h1><p class="sub">كارت البطات 🦆</p></div>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cup" viewBox="424 224 534 538"><path fill="currentColor" fill-rule="nonzero" d="M 700.29 664.44 C 695.60 671.41 691.08 694.19 698.98 694.79 C 707.42 695.42 705.19 670.55 700.29 664.44 M 711.57 605.04 C 716.22 597.42 717.82 591.55 720.42 584.11 C 714.94 583.24 710.28 583.42 704.21 584.39 C 705.82 591.92 708.28 597.80 711.57 605.04 M 927.44 368.33 C 943.65 358.17 949.86 336.60 937.33 321.39 C 929.32 311.65 915.55 308.69 903.16 310.30 C 874.68 313.97 850.52 336.89 836.20 360.28 C 864.19 373.12 900.15 385.44 927.44 368.33 M 719.26 623.18 C 721.77 642.31 731.92 691.70 707.16 702.11 C 702.07 704.25 696.22 704.12 691.52 701.33 C 678.10 693.35 688.74 661.11 693.78 647.94 L 633.88 506.06 C 618.51 506.57 567.43 516.23 564.72 533.16 C 562.56 546.68 589.44 555.57 599.10 557.56 L 642.48 566.53 C 648.39 567.75 650 577.77 651.68 582.46 C 619.52 580.81 568.78 572.73 546.06 551.60 C 537.09 543.26 537.14 531.20 545.78 522.81 C 564.82 504.32 602.07 500.30 629.58 496.84 C 612.42 459.49 586.82 405.50 558.78 377.16 C 531.17 349.25 490.66 342.73 461.52 368.51 C 446.71 381.61 440.13 400.62 440.77 421.18 C 441.99 460.30 471.87 491.08 511.37 490.15 C 513.10 490.10 513.28 493.84 512.50 494.31 C 495.19 504.81 429.74 483.76 430.27 419.54 C 430.58 381.81 453.42 350.10 490.63 341.62 C 525.06 333.78 559.82 343.17 586.32 366.67 C 621.58 397.92 643.69 448.71 663.89 491.38 C 686.12 489.13 706.55 480.19 718.70 461.90 C 739.08 431.21 728.60 390.75 707.33 363.28 C 697.37 370.28 695.76 379.91 691.80 390.29 C 684.30 377.09 694.41 363.49 698.30 352.63 C 690.48 338.64 679.07 326.81 673.08 311.89 C 661.36 282.63 667.21 249.20 695.02 230.42 C 669.26 274.85 692.62 303.82 719.90 337.16 C 757.30 321.44 789.60 339.34 824.91 355.35 C 846.31 325.55 876.46 295.87 916.24 300.88 C 929.12 302.50 940.04 309.25 945.77 317.92 C 953.56 329.72 954.24 342.85 949.93 355.64 C 940.94 382.28 914.74 398.33 886.41 398.94 C 863.35 399.44 842.46 392.84 821.25 383.67 C 811.83 399.28 804.22 413.92 797.35 430.23 L 745.62 553.02 C 743.17 556.00 736.10 555.56 732.71 554.11 L 771.11 460.40 C 782.63 432.28 795.20 406.25 810.42 378.83 C 787.13 368.66 756.12 350.18 730.87 353.70 C 744.59 375.66 752.20 399.22 747.87 424.52 C 741.02 464.65 708.59 494.12 668.04 500.25 L 696.90 568.26 C 722.67 570.59 839.24 563.07 847.38 535.95 C 850.76 524.67 830.12 516.89 822.26 513.40 C 810.67 508.26 798.11 509.66 785.83 501.94 C 801.73 499.35 852.55 510.22 856.92 530.17 C 865.07 567.31 761.60 582.44 734.38 582.79 C 730.45 595.86 720.57 609.35 719.26 623.18  M 874.28 575.64 C 856.78 593.26 854.10 635.62 832.10 674.98 C 816.73 702.49 796.33 725.58 767.94 740.22 C 726.78 761.45 677.61 761.33 636.49 739.98 C 573.52 707.28 543.63 632.06 538.93 563.62 C 549.00 570.18 557.78 575.95 568.30 581.32 C 576.24 629.04 593.15 682.38 628.01 716.43 C 672.24 759.64 741.40 756.54 782.55 710.47 C 796.68 694.66 806.76 676.79 814.31 656.58 L 838.54 591.69 C 845.25 573.71 857.82 559.19 875.52 551.72 C 896.03 543.06 920.74 546.59 934.71 564.56 C 948.75 582.62 947.17 607.56 934.88 626.33 C 903.51 674.23 837.13 667.03 847.22 710.29 C 837.64 702.92 839.71 690.44 845.67 681.33 C 862.08 656.24 926.70 640.94 921.32 591.78 C 920.11 580.68 912.87 571.62 904.08 568.35 C 893.27 564.33 882.19 567.69 874.28 575.64  M 697.03 461.60 C 698.51 443.96 692.55 427.26 679.98 414.03 L 652.26 384.82 C 631.79 359.57 633.17 324.73 656.41 301.72 C 646.27 324.33 648.60 346.51 664.10 364.28 L 689.85 393.77 C 704.77 413.78 709.98 439.08 697.03 461.60 "/></symbol></svg>
+<div class="wrap">
+<div class="head"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="441 262 521 420" class="logo">
+<defs>
+<g>
+<g id="glyph-0-0">
+<path d="M 11.78 -76.62 L 31.73 0 L 43.09 0 L 62.90 -76.62 C 67.48 -94.21 74.40 -91.73 75.51 -95.75 L 75.79 -97 L 56.53 -97 L 56.25 -95.75 C 55.28 -91.73 63.46 -94.35 58.89 -76.62 L 44.06 -19.40 L 29.09 -76.62 C 24.53 -94.35 32.70 -91.73 31.73 -95.75 L 31.45 -97 L -1.10 -97 L -0.82 -95.75 C 0.28 -91.73 7.20 -94.21 11.78 -76.62 Z M 11.78 -76.62 "/>
+</g>
+<g id="glyph-0-1">
+<path d="M 64.84 -27.43 C 61.93 -27.43 61.93 -26.18 60.82 -23.14 C 54.73 -7.62 53.76 -3.04 32.70 -3.04 L 27.01 -3.04 L 27.01 -55.56 L 30.62 -55.56 C 38.65 -55.56 45.45 -54.73 45.45 -39.21 C 45.45 -37.96 46.42 -36.85 47.93 -36.85 L 47.93 -76.20 C 46.42 -76.20 45.45 -75.09 45.45 -73.85 C 45.45 -58.20 38.65 -57.35 30.62 -57.35 L 27.01 -57.35 L 27.01 -93.95 L 30.62 -93.95 C 51.68 -93.95 52.23 -92.96 58.32 -77.31 C 59.43 -74.40 59.71 -73.01 62.35 -73.01 L 60.14 -97 L 3.87 -97 L 3.87 -95.75 C 3.87 -91.73 9.70 -94.35 9.70 -76.62 L 9.70 -20.37 C 9.70 -2.62 2.07 -5.26 2.07 -1.10 L 2.07 0 L 62.21 0 Z M 35.06 -132.75 C 29.51 -121.23 24.53 -111.26 24.53 -111.26 L 25.76 -110.43 L 42.81 -127.06 Z M 35.06 -132.75 "/>
+</g>
+<g id="glyph-0-2">
+<path d="M 36.43 -94.5 C 47.79 -94.5 54.04 -84.39 54.04 -70.39 C 54.04 -51.68 49.46 -41.70 38.79 -41.70 C 32.70 -41.70 29.09 -44.20 27.01 -47.25 L 27.01 -94.5 Z M 34.64 -1.10 C 34.64 -5.26 27.01 -2.62 27.01 -20.37 L 27.01 -43.78 C 29.09 -41.56 32.01 -39.76 35.89 -38.93 L 41.15 -20.37 C 46 -2.62 37.68 -5.12 38.79 -1.10 L 39.21 0 L 71.78 0 L 71.35 -1.10 C 70.25 -5.12 63.46 -2.62 58.46 -20.37 L 53.06 -40.18 C 66.78 -44.34 71.78 -55.70 71.78 -69.28 C 71.78 -86.59 59.03 -96.85 39.76 -97 L 3.87 -97 L 3.87 -95.75 C 3.87 -91.73 9.70 -94.35 9.70 -76.62 L 9.70 -20.37 C 9.70 -2.62 2.07 -5.26 2.07 -1.10 L 2.07 0 L 34.64 0 Z M 34.64 -1.10 "/>
+</g>
+<g id="glyph-0-3">
+<path d="M 29.79 -73.57 C 30.20 -72.18 37.54 -44.20 37.54 -44.20 L 22.03 -44.20 Z M 18.56 -1.25 C 19.67 -5.26 11.35 -2.62 15.93 -20.37 L 21.34 -41.43 L 38.25 -41.43 L 43.78 -20.37 C 48.35 -2.62 40.04 -5.26 41.15 -1.25 L 41.43 0 L 74 0 L 73.71 -1.25 C 72.60 -5.26 65.67 -2.76 61.10 -20.37 C 61.10 -20.37 49.60 -64.70 41.15 -97 C 40.87 -98.10 40.18 -98.51 39.48 -98.51 C 38.65 -98.51 37.68 -97.96 37.26 -96.85 C 36.17 -94.21 31.59 -89.37 19.95 -89.37 L 19.95 -88.54 C 19.95 -84.79 23.42 -85.62 27.15 -79.25 L 11.92 -20.37 C 7.34 -2.76 0.42 -5.26 -0.68 -1.25 L -0.96 0 L 18.15 0 Z M 18.56 -1.25 "/>
+</g>
+<g id="glyph-0-4">
+<path d="M 21.34 -1.10 C 21.34 -5.12 13.85 -2.62 13.85 -20.37 L 13.85 -76.62 C 13.85 -81.60 14.40 -85.07 15.37 -87.43 C 17.31 -85.07 19.40 -81.60 21.75 -76.62 L 56.53 0 L 60.96 0 L 60.96 -76.62 C 60.96 -94.21 68.59 -91.73 68.59 -95.75 L 68.59 -97 L 49.18 -97 L 49.18 -95.75 C 49.18 -91.73 56.81 -94.35 56.81 -76.62 L 56.81 -37.82 L 39.21 -76.62 C 31.03 -94.35 39.76 -91.73 37.96 -95.75 L 37.40 -97 L 2.07 -97 L 2.07 -95.75 C 2.07 -91.73 9.70 -94.35 9.70 -76.62 L 9.70 -20.37 C 9.70 -2.62 2.07 -5.12 2.07 -1.10 L 2.07 0 L 21.34 0 Z M 21.34 -1.10 "/>
+</g>
+<g id="glyph-0-5">
+<path d="M 30.62 -94.35 C 44.48 -94.35 54.04 -81.60 54.04 -46.82 C 54.04 -15.79 49.75 -2.21 37.26 -2.21 C 32.28 -2.21 28.95 -4.15 27.01 -6.09 L 27.01 -94.35 Z M 27.01 -1.79 C 29.23 -0.14 32.42 0.96 37.40 0.96 C 63.73 0.96 71.64 -18.42 71.64 -45.71 C 71.64 -80.23 55.98 -97 33.81 -97 L 3.87 -97 L 3.87 -95.75 C 3.87 -91.73 9.70 -94.35 9.70 -76.62 L 9.70 -20.37 C 9.70 -2.62 2.07 -5.26 2.07 -1.10 L 2.07 0 L 27.01 0 Z M 27.01 -1.79 "/>
+</g>
+</g>
+</defs>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#glyph-0-0" x="448.71" y="675.30"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#glyph-0-1" x="525.06" y="675.30"/>
+<use xlink:href="#glyph-0-2" x="592.40" y="675.30"/>
+<use xlink:href="#glyph-0-3" x="666.82" y="675.30"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#glyph-0-4" x="742.89" y="675.30"/>
+<use xlink:href="#glyph-0-5" x="813.28" y="675.30"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#glyph-0-3" x="882.01" y="675.30"/>
+</g>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 691.73 485.70 C 689.39 489.18 687.13 500.58 691.08 500.88 C 695.30 501.20 694.19 488.75 691.73 485.70 M 697.38 455.97 C 699.71 452.16 700.51 449.22 701.80 445.50 C 699.07 445.06 696.73 445.16 693.69 445.64 C 694.50 449.41 695.73 452.35 697.38 455.97 M 805.40 337.52 C 813.51 332.44 816.62 321.65 810.35 314.03 C 806.33 309.16 799.45 307.68 793.25 308.48 C 779 310.32 766.91 321.79 759.74 333.50 C 773.75 339.92 791.74 346.08 805.40 337.52 M 701.23 465.05 C 702.48 474.62 707.56 499.33 695.17 504.54 C 692.62 505.61 689.69 505.55 687.34 504.16 C 680.63 500.16 685.95 484.03 688.48 477.44 L 658.50 406.44 C 650.81 406.70 625.25 411.53 623.90 420.00 C 622.81 426.77 636.26 431.21 641.10 432.21 L 662.81 436.70 C 665.76 437.31 666.57 442.33 667.41 444.67 C 651.32 443.85 625.93 439.81 614.56 429.23 C 610.07 425.06 610.09 419.02 614.42 414.83 C 623.94 405.57 642.58 403.56 656.35 401.83 C 647.76 383.14 634.95 356.12 620.92 341.94 C 607.10 327.98 586.83 324.71 572.25 337.61 C 564.84 344.17 561.55 353.68 561.87 363.97 C 562.48 383.55 577.43 398.95 597.20 398.48 C 598.06 398.46 598.15 400.33 597.76 400.57 C 589.10 405.82 556.35 395.29 556.62 363.15 C 556.78 344.27 568.20 328.41 586.82 324.16 C 604.05 320.23 621.44 324.93 634.71 336.69 C 652.35 352.33 663.41 377.75 673.52 399.10 C 684.64 397.97 694.87 393.50 700.94 384.35 C 711.15 368.99 705.90 348.74 695.26 335.00 C 690.27 338.50 689.47 343.32 687.48 348.51 C 683.73 341.91 688.79 335.10 690.74 329.67 C 686.82 322.67 681.11 316.75 678.12 309.28 C 672.25 294.64 675.18 277.91 689.10 268.51 C 676.21 290.75 687.89 305.25 701.55 321.93 C 720.26 314.07 736.42 323.02 754.09 331.03 C 764.80 316.12 779.89 301.26 799.79 303.77 C 806.24 304.58 811.70 307.96 814.57 312.30 C 818.47 318.21 818.81 324.77 816.65 331.17 C 812.15 344.51 799.04 352.54 784.87 352.84 C 773.33 353.09 762.88 349.79 752.26 345.20 C 747.55 353.01 743.74 360.34 740.30 368.50 L 714.42 429.94 C 713.19 431.43 709.66 431.21 707.96 430.49 L 727.17 383.60 C 732.94 369.52 739.23 356.50 746.84 342.78 C 735.19 337.69 719.67 328.44 707.03 330.20 C 713.90 341.19 717.71 352.98 715.55 365.64 C 712.11 385.72 695.89 400.47 675.60 403.53 L 690.03 437.57 C 702.93 438.73 761.26 434.97 765.33 421.40 C 767.03 415.76 756.70 411.86 752.76 410.11 C 746.97 407.54 740.68 408.24 734.54 404.38 C 742.49 403.08 767.92 408.53 770.11 418.51 C 774.19 437.09 722.41 444.66 708.79 444.83 C 706.82 451.38 701.88 458.12 701.23 465.05 "/>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 778.80 441.26 C 770.04 450.08 768.70 471.27 757.69 490.97 C 750.00 504.73 739.79 516.29 725.58 523.62 C 704.99 534.24 680.39 534.18 659.81 523.5 C 628.30 507.13 613.34 469.49 610.99 435.25 C 616.03 438.53 620.42 441.42 625.69 444.10 C 629.66 467.98 638.12 494.67 655.57 511.71 C 677.70 533.33 712.30 531.78 732.90 508.73 C 739.97 500.81 745.01 491.87 748.79 481.76 L 760.91 449.29 C 764.27 440.29 770.56 433.03 779.42 429.29 C 789.68 424.96 802.05 426.73 809.03 435.72 C 816.06 444.75 815.27 457.23 809.12 466.62 C 793.42 490.60 760.21 486.99 765.26 508.64 C 760.46 504.95 761.50 498.71 764.48 494.15 C 772.69 481.59 805.03 473.93 802.33 449.33 C 801.73 443.78 798.11 439.25 793.71 437.61 C 788.30 435.60 782.75 437.28 778.80 441.26 "/>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 690.10 384.20 C 690.84 375.37 687.86 367.01 681.57 360.39 L 667.70 345.78 C 657.46 333.14 658.15 315.71 669.78 304.19 C 664.70 315.51 665.87 326.61 673.63 335.5 L 686.51 350.26 C 693.98 360.27 696.58 372.92 690.10 384.20 "/>
+</svg>
+</div>
 <div class="card hide" id="reg">
-  <b>سجّل بياناتك وابدأ لمّ البطات 🦆🎁</b>
+  <h2>أهلاً بيك ☕</h2><div class="muted">سجّل بياناتك وابدأ تجمّع فناجينك، ولما تكمّلهم هديتك عندنا.</div>
   <label for="n">الاسم</label><input id="n" autocomplete="name">
   <label for="p">رقم الموبايل</label><input id="p" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right">
-  <div class="err" id="e"></div><button id="go">ابدأ</button>
+  <div class="err" id="e"></div><button class="full" id="go">ابدأ</button>
 </div>
 <div class="card hide" id="me">
-  <div style="text-align:center;color:var(--mut)">أهلاً <b id="nm" style="color:var(--tx)"></b></div>
-  <div class="big" id="cnt"></div><div class="ducks" id="ducks"></div>
-  <div class="reward" id="rw"></div><p class="sub" id="red"></p>
-  <button class="link" id="chg">تغيير الرقم</button>
+  <div style="text-align:center" class="muted">أهلاً <b id="nm" style="color:var(--cream)"></b></div>
+  <div class="big" id="cnt"></div><div class="cups" id="cups"></div>
+  <div class="reward" id="rw"></div><p class="muted" style="text-align:center;margin:10px 0 0" id="red"></p>
+  <button class="ghost full" id="chg" style="font-size:14px;margin-top:10px;padding:9px">تغيير الرقم</button>
 </div>
 <p class="err" id="fatal"></p>
 </div>
@@ -57,45 +103,22 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-
 import {getFirestore,doc,getDoc,setDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 const CFG={apiKey:"AIzaSyBTQSIqybgwXaG05jCSBS7v4Y22emPGQw8",authDomain:"tapandgoloyalty.firebaseapp.com",projectId:"tapandgoloyalty",appId:"1:998966190081:web:c971f756b2c60e604c2000"};
 const $=i=>document.getElementById(i);
-const slug=((location.pathname.match(/\/c\/([^/?#]+)/)||[])[1]||new URLSearchParams(location.search).get("s")||"").toLowerCase();
-const fatal=m=>{$("shop").textContent="Tap & Go";$("fatal").textContent=m};
 const norm=p=>{p=p.replace(/\D/g,"");if(p.startsWith("20")&&p.length===12)p="0"+p.slice(2);return p};
-const DUCK=on=>`<svg class="duck ${on?"on":"off"}" viewBox="0 0 64 64"><g class="bd"><ellipse class="b" cx="34" cy="45" rx="24" ry="14"/><path class="b" d="M54 40Q62 34 59 21Q57 31 47 33Z"/><circle class="b" cx="24" cy="22" r="13"/></g><path class="w" d="M30 43Q40 35 52 41Q46 53 30 47Z"/><path class="k" d="M12 19Q3 19 3 25Q3 29 12 28Q15 24 12 19Z"/><path class="m" d="M5 25.5Q8.5 27 12.5 25.5"/><circle class="e" cx="21.5" cy="19" r="2.6"/><circle class="h" cx="20.6" cy="18.1" r=".9"/><ellipse class="g" cx="29" cy="14" rx="5" ry="2.4" transform="rotate(-22 29 14)"/></svg>`;
-const lum=h=>{h=h.replace("#","");const c=[0,2,4].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
-function theme(root,s){
-  const bg=s.bg||"#0a0f1f",p=s.color||"#6d5efc",dark=lum(bg)<.5,tx=dark?"#f8fafc":"#111827",st=root.style;
-  st.setProperty("--bg",bg);st.setProperty("--p",p);st.setProperty("--duck",s.duck||"#ffd23f");st.setProperty("--tx",tx);
-  st.setProperty("--mut",dark?"#94a3b8":"#64748b");st.setProperty("--card",dark?"rgba(255,255,255,.08)":"rgba(255,255,255,.7)");
-  st.setProperty("--line",dark?"rgba(255,255,255,.16)":"rgba(0,0,0,.12)");st.setProperty("--btn",lum(p)<.45?"#fff":"#111");
-  const svg=x=>`url("data:image/svg+xml,${encodeURIComponent(x)}")`;let pat="none",ps="auto",po=.12;
-  if(s.pattern==="dots"){pat=svg(`<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><circle cx='11' cy='11' r='2' fill='${tx}'/></svg>`)}
-  else if(s.pattern==="stripes"){pat=`repeating-linear-gradient(45deg,${tx} 0 1px,transparent 1px 14px)`}
-  else if(s.pattern==="grid"){pat=`linear-gradient(${tx} 1px,transparent 1px),linear-gradient(90deg,${tx} 1px,transparent 1px)`;ps="28px 28px"}
-  else if(s.pattern==="ducks"){pat=svg(`<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><g transform='translate(18 18) scale(.9)' fill='#ffd23f'><ellipse cx='34' cy='45' rx='24' ry='14'/><path d='M54 40Q62 34 59 21Q57 31 47 33Z'/><circle cx='24' cy='22' r='13'/><path fill='#f97316' d='M12 19Q3 19 3 25Q3 29 12 28Q15 24 12 19Z'/><circle cx='21.5' cy='19' r='2.6' fill='#111'/></g></svg>`);po=.22}
-  else if(s.pattern==="custom"&&s.patternData){pat=`url("${s.patternData}")`;ps="140px";po=.25}
-  st.setProperty("--pat",pat);st.setProperty("--ps",ps);st.setProperty("--po",po);
-  const rgb=[1,3,5].map(i=>parseInt(bg.substr(i,2),16)),al=(s.bgDim==null?45:s.bgDim)/100;
-  st.setProperty("--bgi",s.bgImg?`linear-gradient(rgba(${rgb},${al}),rgba(${rgb},${al})),url("${s.bgImg}")`:"none");
-  let ff="Cairo";
-  if(s.font==="custom"&&s.fontData){const f=new FontFace("ShopFont",`url(${s.fontData})`);f.load().then(x=>document.fonts.add(x)).catch(()=>{});ff="ShopFont"}
-  else if(s.font&&s.font!=="Cairo"){ff=s.font;const id="gf"+ff.replace(/\W/g,"");if(!document.getElementById(id)){const l=document.createElement("link");l.id=id;l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+ff.replace(/ /g,"+")+":wght@400;700;800&display=swap";document.head.appendChild(l)}}
-  st.fontFamily=`'${ff}',Cairo,Tahoma,sans-serif`;
-}
-if(!slug)fatal("افتح رابط محلك الخاص بكارت البطات.");else run();
-async function run(){
-  const db=getFirestore(initializeApp(CFG));let shop,unsub,key="lp_"+slug;
-  try{const s=await getDoc(doc(db,"shops",slug));if(!s.exists())return fatal("المحل ده غير موجود.");shop=s.data()}catch(e){return fatal("تعذر التحميل.")}
-  theme(document.body,shop);document.title=shop.name+" – كارت البطات";$("shop").textContent=shop.name;
-  if(shop.logo){$("logo").src=shop.logo;$("logo").classList.remove("hide")}
+const CUP=on=>`<svg class="cup ${on?"on":"off"}" viewBox="0 0 1 1"><use href="#cup"/></svg>`;
+const db=getFirestore(initializeApp(CFG));
+const cafe=doc(db,"cafes","veranda");
+let cfg={target:8,reward:"مشروب مجاني"},unsub;
+getDoc(cafe).then(s=>{if(s.exists())cfg={...cfg,...s.data()}}).catch(()=>{}).finally(start);
+function start(){
   const show=phone=>{
-    localStorage.setItem(key,phone);$("reg").classList.add("hide");$("me").classList.remove("hide");
+    localStorage.setItem("veranda_phone",phone);$("reg").classList.add("hide");$("me").classList.remove("hide");
     unsub&&unsub();let first=true,last=0;
-    unsub=onSnapshot(doc(db,"shops",slug,"customers",phone),s=>{
-      if(!s.exists())return;const c=s.data(),t=shop.target,pts=c.points;
-      $("nm").textContent=c.name;$("cnt").textContent=Math.min(pts,t)+" / "+t+" 🦆";
-      $("ducks").innerHTML=Array.from({length:t},(_,i)=>DUCK(i<pts)).join("");
+    unsub=onSnapshot(doc(cafe,"customers",phone),s=>{
+      if(!s.exists())return;const c=s.data(),t=cfg.target,pts=c.points;
+      $("nm").textContent=c.name;$("cnt").textContent=Math.min(pts,t)+" / "+t;
+      $("cups").innerHTML=Array.from({length:t},(_,i)=>CUP(i<pts)).join("");
       const ok=pts>=t;$("rw").className="reward"+(ok?" ready":"");
-      $("rw").textContent=ok?"🎁 هديتك جاهزة! اعرض الشاشة للكاشير: "+shop.reward:"الهدية بعد "+t+" بطات: "+shop.reward+" (باقي "+(t-pts)+")";
+      $("rw").textContent=ok?"🎁 هديتك جاهزة! اعرض الشاشة للكاشير: "+cfg.reward:"باقي "+(t-pts)+" فنجان وتاخد: "+cfg.reward;
       $("red").textContent=c.redeemed?"استلمت "+c.redeemed+" هدية قبل كده 🎉":"";
       if(!first&&pts>last&&navigator.vibrate)try{navigator.vibrate(60)}catch(e){}
       first=false;last=pts});
@@ -104,12 +127,12 @@ async function run(){
     const name=$("n").value.trim(),phone=norm($("p").value);$("e").textContent="";
     if(!name)return $("e").textContent="اكتب اسمك.";if(phone.length<10)return $("e").textContent="اكتب رقم موبايل صحيح.";
     $("go").disabled=true;
-    try{const r=doc(db,"shops",slug,"customers",phone),ex=await getDoc(r);
+    try{const r=doc(cafe,"customers",phone),ex=await getDoc(r);
       if(!ex.exists())await setDoc(r,{name,phone,points:0,redeemed:0,createdAt:new Date(),lastVisit:null});show(phone)}
     catch(e){$("e").textContent="حصلت مشكلة، جرّب تاني."}
     $("go").disabled=false;
   };
-  $("chg").onclick=()=>{unsub&&unsub();localStorage.removeItem(key);$("me").classList.add("hide");$("reg").classList.remove("hide")};
-  const saved=localStorage.getItem(key);if(saved)show(saved);else $("reg").classList.remove("hide");
+  $("chg").onclick=()=>{unsub&&unsub();localStorage.removeItem("veranda_phone");$("me").classList.add("hide");$("reg").classList.remove("hide")};
+  const saved=localStorage.getItem("veranda_phone");if(saved)show(saved);else $("reg").classList.remove("hide");
 }
 </script></body></html>
